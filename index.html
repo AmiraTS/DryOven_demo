@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>汽车烘干线数字孪生演示页</title>
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <main id="deck">
+      <section class="scene" data-scene="overview">
+        <div class="copy">
+          <p class="kicker">01 · 总览</p>
+          <h2>一条烘干线，和一个围着它转的协同系统</h2>
+          <p class="lead">面向汽车涂装车间的烘干工序：设备状态、生产任务、工单流转、开机时间预测放进同一个系统。左侧看说明，右侧看系统页面，底部滑块切换重点。</p>
+          <figure><img loading="lazy" src="./docs/solution-arch.png" alt="系统解决思路：烘干设备 / 监控设备 / 地图定位接入共工 MES，向上对接可视化面板，旁路对接雪浪算盘与云端外部页面（原方案 图 1-3）"><figcaption>系统解决思路：烘干设备 / 监控设备 / 地图定位接入共工 MES，向上对接可视化面板，旁路对接雪浪算盘与云端外部页面（原方案 图 1-3）</figcaption></figure>
+          <ul class="points">
+            <li><b>任务强时序、低容错</b><span>前后工序节拍咬死，任意烘房故障，后续车身就堵在缓存区。</span></li>
+            <li><b>工单冗长、数据分散</b><span>点检、故障、维修各一套表单，统计要靠手工汇总。</span></li>
+            <li><b>信息传递滞后</b><span>设备故障靠电话传达，维修主管知道时，排产已经排错。</span></li>
+          </ul>
+          <p class="kicker">2023 中国大学生服务外包创新创业大赛 · 雪浪云赛题</p>
+        </div>
+      </section>
+      <section class="scene" data-scene="process" hidden>
+        <div class="copy">
+          <p class="kicker">02 · 烘干工艺</p>
+          <h2>涂装车间里，烘干是时序最强的一段</h2>
+          <p class="lead">车身依次经过电泳、密封、中涂、色漆、清漆各工序，每道漆之间都要烘干；电泳烘干、胶烘干、中涂烘干、水分预烘强冷、面漆烘干缺一不可。</p>
+          <figure><img loading="lazy" src="./docs/process.png" alt="汽车喷涂生产线中的烘干工艺（原方案 图 1-1）"><figcaption>汽车喷涂生产线中的烘干工艺（原方案 图 1-1）</figcaption></figure>
+          <ul class="points">
+            <li><b>预热段 120℃</b><span>车身升温、漆面流平（演示值）。</span></li>
+            <li><b>保温段 180℃</b><span>交联固化，保温时长决定漆膜性能（演示值）。</span></li>
+            <li><b>冷却段 60℃</b><span>强制降温后进入下道工序（演示值）。</span></li>
+          </ul>
+          <p>右侧即这条线的数字孪生：车身沿输送链穿过三段温区，四色灯标示设备状态。</p>
+        </div>
+      </section>
+      <section class="scene" data-scene="roles" hidden>
+        <div class="copy">
+          <p class="kicker">03 · 角色协作</p>
+          <h2>八类角色，围着烘干设备协作</h2>
+          <figure><img loading="lazy" src="./docs/roles.png" alt="烘干车间人员组成与联系（原方案 图 1-2）"><figcaption>烘干车间人员组成与联系（原方案 图 1-2）</figcaption></figure>
+          <ul class="points">
+            <li><b>车间主任</b><span>排产与生产日历管理，掌握车间整体状态。</span></li>
+            <li><b>设备主管</b><span>设备台账、类型与供应商信息维护。</span></li>
+            <li><b>设备操作员</b><span>执行生产任务，按预测时间提前开机。</span></li>
+            <li><b>点检人员</b><span>定期点检，异常项自动触发故障工单。</span></li>
+            <li><b>维护人员</b><span>处理系统按周期生成的维护与点检工单。</span></li>
+            <li><b>维修主管</b><span>为未认领的故障工单分配维修人员。</span></li>
+            <li><b>维修人员</b><span>认领工单、完成维修、恢复设备状态。</span></li>
+            <li><b>人事主管</b><span>管理人员与角色权限。</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="scene" data-scene="usecase" hidden>
+        <div class="copy">
+          <p class="kicker">04 · 需求用例</p>
+          <h2>每类角色，只做该做的事</h2>
+          <figure><img loading="lazy" src="./docs/usecase-director.png" alt="车间主任用例（原方案 图 2-1）"><figcaption>车间主任用例（原方案 图 2-1）</figcaption></figure>
+          <figure><img loading="lazy" src="./docs/usecase-inspector.png" alt="点检人员用例（原方案 图 2-6）"><figcaption>点检人员用例（原方案 图 2-6）</figcaption></figure>
+          <ul class="points">
+            <li><b>批量导入生产日历</b><span>把安排好的周 / 季度日历一次导入，代替逐条手加。—— 车间主任</span></li>
+            <li><b>定期点检设备</b><span>系统按周期自动发布点检工单，无异常只改状态。—— 维护人员</span></li>
+            <li><b>查看预计开机时间</b><span>任务开始前让设备达到指定温度、湿度、焓值。—— 设备操作员</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="scene" data-scene="workflow" hidden>
+        <div class="copy">
+          <p class="kicker">05 · 工单流转</p>
+          <h2>从点检异常到设备恢复，全自动接力</h2>
+          <figure><img loading="lazy" src="./docs/seq-fault.png" alt="故障工单处理时序（原方案 图 2-9）"><figcaption>故障工单处理时序（原方案 图 2-9）</figcaption></figure>
+          <figure><img loading="lazy" src="./docs/seq-auto.png" alt="定时维护 / 点检工单生成时序（原方案 图 2-10）"><figcaption>定时维护 / 点检工单生成时序（原方案 图 2-10）</figcaption></figure>
+          <ul class="points">
+            <li>点检数据超阈值，逻辑模型自动生成故障工单，设备与故障信息自动带入。</li>
+            <li><b>工单推送维修人员</b><span>认领 → 到场 → 完成，每步自动记录人与时间。</span></li>
+            <li>每日 0 点定时任务校验维护周期，自动生成并分发点检 / 维护工单。</li>
+          </ul>
+        </div>
+      </section>
+      <section class="scene" data-scene="dispatch" hidden>
+        <div class="copy">
+          <p class="kicker">06 · 智能调配与预测</p>
+          <h2>任务自动改派，开机时间交给模型</h2>
+          <figure><img loading="lazy" src="./docs/seq-dispatch.png" alt="异常生产任务调配时序（原方案 图 2-11）"><figcaption>异常生产任务调配时序（原方案 图 2-11）</figcaption></figure>
+          <figure><img loading="lazy" src="./docs/seq-predict.png" alt="共工调用算盘时序：训练与预测两阶段（原方案 图 2-12）"><figcaption>共工调用算盘时序：训练与预测两阶段（原方案 图 2-12）</figcaption></figure>
+          <ul class="points">
+            <li><b>每小时定时任务</b><span>查异常设备 → 核查在产任务 → 查空闲设备 → 任务转移更新。</span></li>
+            <li>开机时间用 XGBoost 回归预测，特征为环境温湿度、历史升温曲线、设备容积、停机时长。</li>
+            <li><b>训练 / 测试集分离验证</b><span>MSE 0.5、MAE 0.587（原方案 3.3.9 节实测值）。</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="scene" data-scene="permission" hidden>
+        <div class="copy">
+          <p class="kicker">07 · 权限配置</p>
+          <h2>八类角色，一张权限矩阵</h2>
+          <p class="lead">权限在共工「模组安全性设置」里分三层配置：模组角色 → 页面权限 → 逻辑权限（按钮 / 操作级）。右侧用户管理页对应的就是这套配置。</p>
+          <figure><img loading="lazy" src="./docs/permission.png" alt="模组安全性设置——页面权限矩阵（原方案 图 3-24）"><figcaption>模组安全性设置——页面权限矩阵（原方案 图 3-24）</figcaption></figure>
+          <table aria-label="权限矩阵"><thead><tr><th>角色</th><th>日历</th><th>看板</th><th>设备管理</th><th>故障工单</th><th>点检</th><th>用户管理</th></tr></thead>
+            <tbody><tr><th>车间主任</th><td>√</td><td>√</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><th>设备主管</th><td>√</td><td>√</td><td>√</td><td>√</td><td>–</td><td>–</td></tr>
+            <tr><th>设备操作员</th><td>–</td><td>√</td><td>–</td><td>√</td><td>√</td><td>–</td></tr>
+            <tr><th>维修主管</th><td>–</td><td>√</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><th>点检人员</th><td>–</td><td>√</td><td>–</td><td>√</td><td>√</td><td>–</td></tr>
+            <tr><th>维护人员</th><td>–</td><td>√</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table>
+          <p>完整矩阵为 9 角色 × 14 项权限（原方案 表 3-16），此处节选演示。</p>
+        </div>
+      </section>
+      <section class="scene" data-scene="closing" hidden>
+        <div class="copy">
+          <p class="kicker">08 · 台账与收束</p>
+          <h2>台账打底，孪生呈现</h2>
+          <figure><img loading="lazy" src="./docs/func-map.png" alt="功能模块全景：7 个一级模块及其子功能"><figcaption>功能模块全景：7 个一级模块及其子功能</figcaption></figure>
+          <ul class="points">
+            <li><b>数据层</b><span>设备、类型、供应商、车间、工单、日历六类台账，12 张领域模型表。</span></li>
+            <li><b>平台层</b><span>共工编排流程与权限，算盘承载预测模型。</span></li>
+            <li><b>展示层</b><span>数据看板 + 地图监测 + Vue3 外部页面，数字孪生场景集中呈现。</span></li>
+          </ul>
+          <p>4 条产线 · 8 类角色 · 12 张台账表 · 1 个可交互孪生场景</p>
+        </div>
+      </section>
+    </main>
+    <aside class="app-stage" aria-label="系统演示">
+      <div id="app-frame" class="app-frame">
+        <div class="pages">
+          <section class="app-page monitor" data-page="monitor" aria-label="设备状态监测">
+            <div class="viewport">
+              <canvas id="stage" width="860" height="520" aria-label="烘干车间三维视图"></canvas>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+    <div id="slider" role="group" aria-label="演示章节">
+      <output for="position" aria-live="polite">总览</output>
+      <input id="position" type="range" min="0" max="7" step="1" value="0" aria-label="切换章节">
+      <div><button data-slot="overview" aria-label="总览"></button><button data-slot="process" aria-label="烘干工艺"></button><button data-slot="roles" aria-label="角色协作"></button><button data-slot="usecase" aria-label="需求用例"></button><button data-slot="workflow" aria-label="工单流转"></button><button data-slot="dispatch" aria-label="智能调配与预测"></button><button data-slot="permission" aria-label="权限配置"></button><button data-slot="closing" aria-label="台账与收束"></button></div>
+    </div>
+    <footer>界面为概念演示 · 数据为模拟</footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

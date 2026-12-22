@@ -1,0 +1,19 @@
+{
+  "name": "dry-oven-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 15173",
+    "build": "tsc --noEmit --strict --skipLibCheck --target ES2020 --module ESNext --moduleResolution bundler src/main.ts vite.config.ts && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "typescript": "~5.9.3",
+    "vite": "^5.4.21"
+  }
+}
